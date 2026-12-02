@@ -45,11 +45,11 @@ p { color: var(--muted); line-height: 1.65; }
 .field { display: grid; gap: 6px; min-width: 0; font-size: 14px; color: var(--fg); }
 .field > span { font-weight: 600; }
 .field small { color: var(--muted); font-weight: 400; margin-left: 5px; }
-input:not([type=checkbox]), select, textarea {
+input:not([type=checkbox]):not([type=radio]), select, textarea {
   min-width: 0; width: 100%; min-height: 41px; padding: 8px 10px; border: 1px solid var(--line);
   background: var(--panel); color: var(--fg); border-radius: 2px; margin: 0;
 }
-input[type=checkbox] { accent-color: var(--accent); }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: auto; min-height: 0; }
 small, .muted { color: var(--muted); }
 textarea { resize: vertical; }
 .feedback { margin: 12px 0 0; font-size: 14px; color: var(--warn); }
@@ -72,3 +72,22 @@ html[data-dark=true] {
   --inverse: oklch(.23 .04 var(--hue));
   color-scheme: dark;
 }
+
+.panel-title { justify-content: space-between; margin-bottom: 10px; }
+.compact-note { font-size: 13px; margin: 0 0 10px; }
+input.stock-input:not([type=checkbox]):not([type=radio]) { width: 86px; min-height: 33px; padding: 4px 7px; text-align: right; }
+.option-list { display: grid; gap: 7px; margin: 10px 0; padding: 0; list-style: none; }
+.option-row { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; flex-wrap: wrap; }
+.option-row[data-active=true] { border-color: var(--accent); background: var(--panel-strong); }
+.option-name { font-weight: 600; }
+.option-row small { margin-left: auto; }
+.conflict { border: 1px solid var(--warn); background: color-mix(in oklch, var(--warn), var(--panel) 92%); padding: 12px 14px; margin: 12px 0; }
+.conflict h3 { color: var(--warn); }
+.feedback.good { color: var(--good); }
+.reserve-row { border: 1px solid var(--line); background: var(--bg); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 6px 10px; }
+.reserve-row[data-status=cancelled] { opacity: .72; }
+.reserve-head { display: grid; gap: 2px; text-align: left; border: 0; background: transparent; color: var(--fg); padding: 4px 0; }
+.reserve-head small { font-size: 12px; }
+.reserve-body { grid-column: 1 / -1; padding: 8px 0 4px; border-top: 1px dashed var(--line); }
+.reserve-panel { display: grid; gap: 8px; }
+.lower-grid { grid-template-columns: minmax(340px,1fr) minmax(0,1.15fr); margin-top: 20px; }

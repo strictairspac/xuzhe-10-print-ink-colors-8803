@@ -19,3 +19,14 @@ export const seedRecords: Item[] = [
   { id: 'I-31', name: '雾莓红 B2', group: '暖色专墨', values: { kind: '墨样', stock: 'B2-81 雾灰纸', l: 42, a: 39, b: 24 }, note: '雾灰纸的稳定红墨样。' },
   { id: 'I-32', name: '幽檀蓝 B2', group: '副色候选', values: { kind: '墨样', stock: 'B2-81 雾灰纸', l: 18, a: 4, b: -22 }, note: '同版次夜色备选。' },
 ]
+
+/** 每支墨样对应一罐库存，键为墨样记录编号。 */
+export const seedCans: Record<string, number> = {
+  'I-11': 18,
+  'I-12': 6,
+  'I-21': 4,
+  'I-23': 12,
+  'I-26': 9,
+  'I-31': 8,
+  'I-32': 3,
+}
